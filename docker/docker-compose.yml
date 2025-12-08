@@ -21,14 +21,14 @@ services:
       context: ..
       dockerfile: Dockerfile
     environment:
-      - env=local
+      - env=qe
       - browser=remote
       - gridUrl=http://selenium:4444/wd/hub
       - apiBaseUrl=http://wiremock:8081
     depends_on:
       - selenium
       - wiremock
-    command: ["mvn", "clean", "test", "-Denv=local", "-Dbrowser=remote", "-DgridUrl=http://selenium:4444/wd/hub", "-DapiBaseUrl=http://wiremock:8081"]
+    command: ["mvn", "clean", "test", "-Denv=qe", "-Dbrowser=remote", "-DgridUrl=http://selenium:4444/wd/hub", "-DapiBaseUrl=http://wiremock:8081"]
 
 networks:
   default:

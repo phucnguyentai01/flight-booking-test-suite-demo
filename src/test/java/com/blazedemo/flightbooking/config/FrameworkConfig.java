@@ -3,12 +3,12 @@ package com.blazedemo.flightbooking.config;
 import org.aeonbits.owner.Config;
 import org.aeonbits.owner.Config.Sources;
 
-@Sources({"classpath:config/${env}.properties", "classpath:config/test.properties"})
+@Sources({"classpath:config/${env}.properties", "classpath:config/qe.properties"})
 public interface FrameworkConfig extends Config {
 
   // Environment
   @Key("env")
-  @DefaultValue("local")
+  @DefaultValue("qe")
   String env();
 
   // URLs

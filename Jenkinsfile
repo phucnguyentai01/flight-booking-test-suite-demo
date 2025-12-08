@@ -42,7 +42,7 @@ pipeline {
   }
 
   parameters {
-    choice(name: 'ENVIRONMENT', choices: ['local', 'dev', 'qa', 'prod'], description: 'Execution target')
+    choice(name: 'ENVIRONMENT', choices: ['qe', 'dev'], description: 'Execution target')
     choice(name: 'TEST_SUITE', choices: ['all', 'ui', 'api'], description: 'Subset to execute')
     booleanParam(name: 'PARALLEL_EXECUTION', defaultValue: true, description: 'Enable parallel TestNG runs')
     string(name: 'CUCUMBER_TAGS', defaultValue: '@ui', description: 'Cucumber tag expression for UI scenarios')
