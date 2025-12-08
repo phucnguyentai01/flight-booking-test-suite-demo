@@ -1,0 +1,6 @@
+{
+  "error": "BOOKING_NOT_FOUND",
+  "message": "No booking found for the supplied identifier",
+  "timestamp": "2025-10-01T12:00:00Z"
+}
+

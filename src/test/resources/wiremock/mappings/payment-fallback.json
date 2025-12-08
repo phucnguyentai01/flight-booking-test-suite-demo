@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/payments/charge"
+  },
+  "response": {
+    "status": 503,
+    "bodyFileName": "payment-fallback.json",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
+

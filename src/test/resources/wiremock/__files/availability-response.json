@@ -1,0 +1,16 @@
+{
+  "origin": "Paris",
+  "destination": "Rome",
+  "currency": "AED",
+  "flights": [
+    {
+      "flightNumber": "BD-PR-RO-01",
+      "price": 350.0,
+      "carrier": "BlazeDemo Air",
+      "availableSeats": 9,
+      "departureDate": "2025-12-01",
+      "durationMinutes": 430
+    }
+  ]
+}
+

@@ -1,0 +1,17 @@
+{
+  "bookingId": "BK-2025-DEMO",
+  "status": "CONFIRMED",
+  "passengerId": "blazedemo-gold",
+  "origin": "Paris",
+  "destination": "Rome",
+  "travelDate": "2025-12-01",
+  "segments": [
+    {
+      "flightNumber": "BD-PR-RO-01",
+      "departure": "CDG",
+      "arrival": "FCO",
+      "seat": "12A"
+    }
+  ]
+}
+

@@ -1,0 +1,11 @@
+{
+  "bookingId": "BK-2025-NEW",
+  "status": "CONFIRMED",
+  "passengerId": "blazedemo-gold",
+  "origin": "Paris",
+  "destination": "Rome",
+  "totalAmount": 499.99,
+  "currency": "USD",
+  "createdAt": "2025-10-01T12:00:00Z"
+}
+

@@ -1,0 +1,4 @@
+id,fullName,address,city,state,zip,cardType,cardNumber,cardMonth,cardYear
+blazedemo-gold,Alex Morgan,123 Demo Street,Austin,TX,73301,Visa,4111111111111111,10,2028
+global-explorer,Sophia Laurent,75 Avenue des Champs,Elysee,Paris,75008,MasterCard,5555555555554444,07,2027
+

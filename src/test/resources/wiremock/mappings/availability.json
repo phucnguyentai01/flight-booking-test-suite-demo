@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/availability"
+  },
+  "response": {
+    "status": 200,
+    "bodyFileName": "availability-response.json",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
+

@@ -1,0 +1,23 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<!-- Optimized TestNG configuration for parallel execution -->
+<!-- thread-count: Use 2x CPU cores for optimal performance (adjust based on your Jenkins agent) -->
+<suite name="Flight Booking Suite" parallel="tests" thread-count="8" data-provider-thread-count="8">
+  <test name="UI BDD" group-by-instances="true" preserve-order="false">
+    <parameter name="tags" value="@ui"/>
+    <classes>
+      <class name="com.blazedemo.flightbooking.runners.CucumberUiTestRunner"/>
+    </classes>
+  </test>
+
+  <test name="API Tests" preserve-order="false">
+    <groups>
+      <run>
+        <include name="api"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="com.blazedemo.flightbooking.api.tests.BookingApiTest"/>
+    </classes>
+  </test>
+</suite>
+

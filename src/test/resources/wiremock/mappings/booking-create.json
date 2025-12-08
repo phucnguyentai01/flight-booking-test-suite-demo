@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/bookings",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$.passengerId" },
+      { "matchesJsonPath": "$.origin" },
+      { "matchesJsonPath": "$.destination" }
+    ]
+  },
+  "response": {
+    "status": 201,
+    "bodyFileName": "booking-create-response.json",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
+

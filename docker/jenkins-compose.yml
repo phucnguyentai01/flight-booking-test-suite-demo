@@ -1,0 +1,44 @@
+# Docker Compose for Jenkins setup with Docker support
+# 
+# Usage:
+#   - Docker Compose V2 (plugin): docker compose -f docker/jenkins-compose.yml up -d
+#   - Docker Compose V1 (standalone): docker-compose -f docker/jenkins-compose.yml up -d
+# 
+# If you get "unknown shorthand flag: 'f'" error, use V1 command (docker-compose with hyphen)
+# To check which version you have:
+#   docker compose version 2>/dev/null || docker-compose --version
+
+version: '3.9'
+
+services:
+  jenkins:
+    # Build a custom Jenkins image with Docker CLI + Python 3 installed
+    build:
+      context: ..
+      dockerfile: docker/jenkins.Dockerfile
+    container_name: jenkins
+    user: root
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # Mount Docker socket for Docker Pipeline support
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+    name: jenkins_home
+  # Maven repository cache volume - persists between Jenkins builds
+  # This volume will be used by Docker containers to cache Maven dependencies
+  # Location: Docker manages this volume (usually in /var/lib/docker/volumes/)
+  maven_repo_cache:
+    name: maven-repo-cache
+
+networks:
+  default:
+    name: jenkins-net
+

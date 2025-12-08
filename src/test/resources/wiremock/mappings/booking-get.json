@@ -1,0 +1,15 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/bookings/BK-2025-DEMO"
+  },
+  "response": {
+    "status": 200,
+    "bodyFileName": "booking-get-response.json",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
+

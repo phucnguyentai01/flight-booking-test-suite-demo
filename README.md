@@ -1,0 +1,172 @@
+# BlazeDemo Flight Booking Test Suite
+
+Modern automation framework showcasing senior Quality Engineering practices on the BlazeDemo flight booking site. The suite demonstrates end-to-end coverage across UI and API layers, integrates service virtualization, and is production-ready for CI/CD pipelines.
+
+---
+
+## Key Highlights
+- **Tech Stack**: Java 17, Selenium 4 (Page Object Model), Cucumber BDD, TestNG parallel execution, REST Assured.
+- **Service Virtualization**: WireMock stubs emulate BlazeDemo back-end endpoints (availability, booking lifecycle, payment fallback).
+- **DevSecOps Toolkit**: Jenkins Pipeline-as-Code (Jenkinsfile), Docker compose stack (Selenium Grid + WireMock + test container), Allure reporting.
+- **Coverage Scope**:
+  - UI: baseline booking flow + cheapest-flight verification scenario, driven by CSV data.
+  - API: five scenarios validating booking create/get/cancel/not-found and payment fallback behavior.
+- **Scalability**: Environment-driven configuration (Owner), ThreadLocal WebDriver for parallel UI runs, tag-based suite selection (`-Dcucumber.filter.tags`).
+
+For detailed architecture and implementation details, see the source code structure and `Guides/Flight_Booking_QA_Learning_Guide.md`.
+
+---
+
+## Quick Start
+```bash
+# Full UI suite (parallel)
+mvn clean test -Denv=local -Dcucumber.filter.tags="@ui"
+
+# API regression only
+mvn clean test -Denv=local "-Dtest=**/api/**/*Test.java"
+
+# Smoke subset
+mvn clean test -Denv=local -Dcucumber.filter.tags="@smoke"
+```
+> Chrome 141+ may print a CDP warning; add `selenium-devtools-v141` if you prefer silent logs.
+
+---
+
+## Containerized Execution
+Requires Docker Engine + Docker Compose on the host (local workstation, Jenkins agent, or cloud node).
+```bash
+docker compose -f docker/docker-compose.yml up --build tests
+```
+Services launched:
+- `selenium/standalone-chrome` (Grid, 4 sessions)
+- `wiremock/wiremock` (virtualized BlazeDemo APIs)
+- Test container (`maven:3.9-eclipse-temurin-17`) running `mvn clean test -Dcucumber.filter.tags=@ui`
+
+---
+
+## CI/CD Pipeline (Pipeline-as-Code)
+
+This project uses **Pipeline-as-Code** - the entire CI/CD pipeline is defined in `Jenkinsfile` and version-controlled with the source code.
+
+### Quick Setup (Jenkins Local - Recommended for Personal Projects):
+
+**1. Start Jenkins in Docker (with Docker socket support):**
+
+**Option A: Using Docker Compose:**
+```bash
+# Docker Compose V2 (newer versions)
+docker compose -f docker/jenkins-compose.yml up -d
+
+# Docker Compose V1 (older versions - if above fails)
+docker-compose -f docker/jenkins-compose.yml up -d
+```
+
+**Option C: Manual command:**
+```bash
+docker run -d -p 8080:8080 -p 50000:50000 --name jenkins \
+  -v jenkins_home:/var/jenkins_home \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  jenkins/jenkins:lts
+
+# Get initial admin password
+docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+**Note:** Docker socket mounting (`-v /var/run/docker.sock:/var/run/docker.sock`) is required for Jenkins Pipeline to use Docker agents.
+
+**2. Access Jenkins:**
+- Open http://localhost:8080
+- Enter the password from step 1
+- Install suggested plugins
+
+**3. Install Required Plugins:**
+- Manage Jenkins → Plugins → Available plugins
+- Install: **Pipeline**, **Docker Pipeline**, **Allure**, **JUnit**
+
+**4. Create Pipeline Job:**
+- New Item → Pipeline
+- Name: `flight-booking-test-suite-demo`
+- Definition: **Pipeline script from SCM**
+- SCM: Git
+- Repository URL: Your GitHub/GitLab repository URL
+- Script Path: `Jenkinsfile`
+- Save
+
+**5. Run Pipeline:**
+- Click "Build with Parameters"
+- Select parameters:
+  - `ENVIRONMENT`: local/dev/qa/prod
+  - `TEST_SUITE`: ui/api/all
+  - `CUCUMBER_TAGS`: @ui
+  - `PARALLEL_EXECUTION`: true/false
+- Click Build
+
+### Pipeline Features:
+
+**Pipeline Stages (from Jenkinsfile):**
+- Checkout (Git)
+- Build (dependency cache + package)
+- Tests (UI/API in parallel with tag filtering)
+- Allure report publication
+
+**Key Highlights:**
+- ✅ **Pipeline-as-Code**: Version-controlled, reviewable pipeline
+- ✅ **Parameterized Execution**: Flexible test runs (environments, suites, tags)
+- ✅ **Parallel Execution**: UI and API tests run simultaneously
+- ✅ **Docker Integration**: Isolated, consistent test environments
+- ✅ **Automated Reporting**: Allure reports auto-generated
+- ✅ **Production-Ready**: Error handling, timeouts, artifact archiving
+
+### Interview Showcase:
+
+**Talking Points:**
+- "I implemented Pipeline-as-Code - the entire CI/CD pipeline is defined in Jenkinsfile"
+- "The pipeline supports parameterized execution for flexible test runs"
+- "Parallel execution reduces feedback time"
+- "Docker integration ensures consistent environments"
+- "All pipeline changes are version-controlled and reviewable"
+
+**Demo Steps:**
+1. Show `Jenkinsfile` structure and explain stages
+2. Demonstrate parameterized builds in Jenkins UI
+3. Show parallel execution in console output
+4. Display Allure reports generated by pipeline
+
+---
+
+## Cloud Deployment (AWS)
+
+This project can be deployed to AWS for 24/7 availability and remote access.
+
+**Quick Start:**
+1. Create AWS EC2 Instance (Ubuntu 22.04 or Amazon Linux 2023)
+2. Install Docker and Docker Compose on the instance
+3. Clone repository and start Jenkins: `docker-compose -f docker/jenkins-compose.yml up -d` (or `docker compose` for V2)
+4. Access Jenkins at `http://<PUBLIC_IP>:8080`
+
+**Detailed Guide:** See `Guides/Flight_Booking_QA_Learning_Guide.md` (Week 5 section) for complete step-by-step AWS deployment instructions.
+
+**Benefits:**
+- ✅ 24/7 availability
+- ✅ Accessible from anywhere
+- ✅ Scalable infrastructure
+- ✅ Production-ready setup
+
+---
+
+## Observability & Metrics
+- **Allure Reports** – `allure serve target/allure-results` or Jenkins Allure plugin for historical trends.
+- **Cucumber Timeline** – generated under `target/cucumber-timeline` for parallel analysis.
+- **JaCoCo Coverage** – HTML report at `target/site/jacoco/index.html`.
+
+---
+
+## Useful References
+- `Guides/Flight_Booking_QA_Learning_Guide.md` – complete learning guide including AWS cloud deployment (Week 5)
+- `src/test/resources/wiremock` – reusable mock endpoints for BlazeDemo services
+- `testng.xml` – parallel execution configuration and suite definitions
+- `Jenkinsfile` – complete CI/CD pipeline definition (Pipeline-as-Code)
+
+This README provides an external-facing overview of the framework’s capabilities and operational flow. For in-depth onboarding, consult the detailed documentation in the repository.
+
+

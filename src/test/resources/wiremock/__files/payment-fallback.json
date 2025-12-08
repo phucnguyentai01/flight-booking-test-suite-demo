@@ -1,0 +1,6 @@
+{
+  "status": "FALLBACK",
+  "retryAfterMinutes": 15,
+  "message": "Upstream payment provider unavailable. Retry shortly."
+}
+

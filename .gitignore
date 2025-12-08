@@ -1,0 +1,182 @@
+# ============================================
+# Maven Build Files
+# ============================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ============================================
+# IDE & Editor Files
+# ============================================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ============================================
+# OS Generated Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.directory
+
+# ============================================
+# Logs & Debug Files
+# ============================================
+*.log
+*.log.*
+logs/
+log/
+jenkins_log.txt
+*.out
+*.err
+
+# ============================================
+# Sensitive & Security Files
+# ============================================
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+.env
+.env.local
+.env.*.local
+.env.*
+secrets/
+credentials/
+jenkins_initial_password.txt
+*.secret
+*.token
+*_password.txt
+*_secret.txt
+aws-credentials
+.aws/
+*.credentials
+config/local.properties
+
+# ============================================
+# Test Results & Reports
+# ============================================
+# Allure
+target/allure-results/
+target/allure-report/
+allure-results/
+allure-report/
+.allure/
+
+# Surefire & Failsafe
+target/surefire-reports/
+target/failsafe-reports/
+surefire-reports/
+failsafe-reports/
+
+# Cucumber
+target/cucumber-timeline/
+cucumber-reports/
+cucumber.json
+
+# JaCoCo Code Coverage
+target/site/jacoco/
+target/jacoco.exec
+*.exec
+
+# Test Screenshots & Videos
+screenshots/
+videos/
+test-output/
+test-results/
+
+# ============================================
+# Build Artifacts
+# ============================================
+*.jar
+!**/src/**/*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ============================================
+# WebDriver & Browser Binaries
+# ============================================
+# WebDriverManager cache (optional - can be kept for faster runs)
+# .wdm/
+drivers/
+chromedriver*
+geckodriver*
+msedgedriver*
+operadriver*
+IEDriverServer*
+
+# ============================================
+# Docker & Container Files
+# ============================================
+.docker/
+docker-compose.override.yml
+*.dockerignore.local
+
+# ============================================
+# Temporary & Cache Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.cache
+.cache/
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# ============================================
+# Node.js (if any frontend tools are used)
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ============================================
+# Documentation & Guides (Private)
+# ============================================
+Guides/
+
+# ============================================
+# Other
+# ============================================
+*.class
+*.pyc
+__pycache__/
+.pytest_cache/
+.hypothesis/
+

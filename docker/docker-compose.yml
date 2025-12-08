@@ -1,0 +1,36 @@
+services:
+  selenium:
+    image: selenium/standalone-chrome:4.25.0
+    shm_size: 2gb
+    environment:
+      - SE_NODE_MAX_SESSIONS=4
+      - SE_NODE_OVERRIDE_MAX_SESSIONS=true
+    ports:
+      - "4444:4444"
+
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    command: ["--verbose", "--global-response-templating", "--port", "8081"]
+    volumes:
+      - ../src/test/resources/wiremock:/home/wiremock
+    ports:
+      - "8081:8081"
+
+  tests:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      - env=local
+      - browser=remote
+      - gridUrl=http://selenium:4444/wd/hub
+      - apiBaseUrl=http://wiremock:8081
+    depends_on:
+      - selenium
+      - wiremock
+    command: ["mvn", "clean", "test", "-Denv=local", "-Dbrowser=remote", "-DgridUrl=http://selenium:4444/wd/hub", "-DapiBaseUrl=http://wiremock:8081"]
+
+networks:
+  default:
+    name: flight-booking-net
+
