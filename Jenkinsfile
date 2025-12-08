@@ -635,6 +635,16 @@ pipeline {
               // Unstash build artifacts to avoid recompilation
               unstash 'build-artifacts'
               
+              // Cleanup old test reports to prevent showing results from previous builds
+              // This is especially important when TEST_SUITE=ui or api (not 'all')
+              // to avoid displaying stale API/UI test results
+              sh '''
+                echo "Cleaning up old test reports to prevent stale results..."
+                rm -rf target/surefire-reports/*.xml || true
+                rm -rf target/allure-results/* || true
+                echo "✓ Old test reports cleaned"
+              '''
+              
               def tagExpression = params.CUCUMBER_TAGS?.trim() ?: '@ui'
               // Don't use 'clean' when running in parallel (UI and API tests share workspace)
               // Clean causes file lock conflicts when both tests run simultaneously
@@ -728,6 +738,16 @@ pipeline {
               
               // Unstash build artifacts to avoid recompilation
               unstash 'build-artifacts'
+              
+              // Cleanup old test reports to prevent showing results from previous builds
+              // This is especially important when TEST_SUITE=ui or api (not 'all')
+              // to avoid displaying stale API/UI test results
+              sh '''
+                echo "Cleaning up old test reports to prevent stale results..."
+                rm -rf target/surefire-reports/*.xml || true
+                rm -rf target/allure-results/* || true
+                echo "✓ Old test reports cleaned"
+              '''
               
               // Don't use 'clean' when running in parallel (UI and API tests share workspace)
               // Clean causes file lock conflicts when both tests run simultaneously
