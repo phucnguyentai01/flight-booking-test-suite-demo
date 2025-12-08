@@ -12,6 +12,26 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
+/**
+ * Cucumber hooks for WebDriver lifecycle management.
+ * <p>
+ * This class handles driver initialization, cleanup, and screenshot capture on failures.
+ * It ensures proper WebDriver lifecycle management for each Cucumber scenario, including:
+ * </p>
+ * <ul>
+ *   <li>Driver initialization before each scenario</li>
+ *   <li>Navigation to base URL</li>
+ *   <li>Screenshot capture on test failures</li>
+ *   <li>Driver cleanup and resource release after scenario completion</li>
+ *   <li>Scenario context cleanup</li>
+ * </ul>
+ * <p>
+ * The hooks integrate with Allure reporting to attach scenario names and failure screenshots.
+ * </p>
+ *
+ * @see DriverManager
+ * @see ScenarioContext
+ */
 public class Hooks {
 
   private ScenarioContext context;

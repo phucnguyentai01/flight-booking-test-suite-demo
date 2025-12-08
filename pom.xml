@@ -5,7 +5,6 @@
   <groupId>com.blazedemo.flightbooking</groupId>
   <artifactId>flight-booking-test-suite-demo</artifactId>
   <version>0.1.0</version>
-  <name>BlazeDemo Flight Booking Test Suite Demo</name>
   <description>Senior QE reference automation framework for BlazeDemo flight booking journeys.</description>
 
   <properties>

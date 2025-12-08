@@ -7,6 +7,13 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+/**
+ * Page Object Model class representing the flight reservation selection page.
+ * <p>
+ * This page allows users to view available flights and select either the first
+ * available flight or the cheapest option based on price comparison.
+ * </p>
+ */
 public class ReserveFlightsPage {
 
   private final WebDriver driver;
@@ -15,14 +22,29 @@ public class ReserveFlightsPage {
   private final By flightRows = By.cssSelector("table.table tbody tr");
   private final By chooseFlightButtons = By.cssSelector("table.table tbody tr input[type='submit']");
 
+  /**
+   * Constructs a new ReserveFlightsPage instance.
+   *
+   * @param driver the WebDriver instance to use for interactions
+   */
   public ReserveFlightsPage(WebDriver driver) {
     this.driver = driver;
   }
 
+  /**
+   * Verifies that the flights table is visible, indicating the page has loaded.
+   *
+   * @return true if the flights table is visible, false otherwise
+   */
   public boolean isLoaded() {
     return WaitUtils.waitForVisible(driver, flightsTable) != null;
   }
 
+  /**
+   * Selects the first available flight from the list.
+   *
+   * @throws IllegalStateException if no flights are available
+   */
   public void chooseFirstFlight() {
     WebElement button = driver.findElements(chooseFlightButtons).stream()
         .findFirst()
@@ -30,6 +52,16 @@ public class ReserveFlightsPage {
     button.click();
   }
 
+  /**
+   * Selects the cheapest flight option based on price comparison.
+   * <p>
+   * This method compares all available flights and selects the one with
+   * the lowest price, returning flight details for verification.
+   * </p>
+   *
+   * @return a FlightOption record containing the airline name and price
+   * @throws IllegalStateException if no flights are available
+   */
   public FlightOption chooseCheapestFlight() {
     WaitUtils.waitForVisible(driver, flightsTable);
     List<WebElement> rows = driver.findElements(flightRows);
@@ -55,6 +87,12 @@ public class ReserveFlightsPage {
     return Double.parseDouble(priceText);
   }
 
+  /**
+   * Record representing flight option details.
+   *
+   * @param airline the airline name
+   * @param price   the flight price
+   */
   public record FlightOption(String airline, double price) {
   }
 }
