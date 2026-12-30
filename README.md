@@ -21,13 +21,13 @@ This project is live and ready for demonstration. No local setup required!
 
 ### Quick Access:
 
-- **Jenkins CI/CD Pipeline**: [http://54.90.48.67:8080](http://54.90.48.67:8080)
+- **Jenkins CI/CD Pipeline**: [http://3.236.109.177:8080](http://3.236.109.177:8080)
 - **Source Code**: [https://github.com/phucnguyentai01/flight-booking-test-suite-demo](https://github.com/phucnguyentai01/flight-booking-test-suite-demo)
 
 ### How to Run Jenkins Jobs:
 
 1. **Access Jenkins**:
-   - Open [http://54.90.48.67:8080](http://54.90.48.67:8080)
+   - Open [http://3.236.109.177:8080](http://3.236.109.177:8080)
    - **Login credentials**:
      - Username: `reviewer`
      - Password: `Demo@2025`
